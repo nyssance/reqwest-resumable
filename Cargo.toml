@@ -1,0 +1,26 @@
+[package]
+name = "reqwest-resumable"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+description = "Resumable downloads to a file with reqwest: continues across stalls, failures and restarts, and never splices a changed file"
+repository = "https://github.com/nyssance/reqwest-resumable"
+keywords = ["reqwest", "download", "resume", "range", "http"]
+categories = ["network-programming", "web-programming::http-client", "asynchronous"]
+include = ["/Cargo.toml", "/README.md", "/LICENSE-*", "/src/**/*.rs"]
+
+[dependencies]
+# No TLS or other features of its own: they are the application's choice on its `reqwest`.
+reqwest = { version = "0.13", default-features = false }
+tokio = { version = "1", features = ["fs", "io-util", "rt", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+httpdate = "1"
+log = "0.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+# TLS only for `examples/live.rs`, which reaches a real HTTPS server.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
