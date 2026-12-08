@@ -11,7 +11,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("usage: live <url> <length> <tail bytes> <output>".into());
     };
     let (length, tail): (u64, u64) = (length.parse()?, tail.parse()?);
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     let client = reqwest::Client::new();
     let head = client.head(url).send().await?;
     let validator = head.headers().get(reqwest::header::ETAG).map(|v| v.to_str().unwrap().to_owned());

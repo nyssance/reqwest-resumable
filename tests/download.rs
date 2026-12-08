@@ -11,7 +11,7 @@ const KEY: &str = "sha256:expected";
 
 fn client() -> reqwest::Client {
     // The TLS the live example brings in wants a provider before any client is built.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     reqwest::Client::builder().no_proxy().build().unwrap()
 }
 
